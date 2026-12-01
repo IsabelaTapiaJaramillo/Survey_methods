@@ -31,7 +31,7 @@ Attendance, main effects H1b, H2b, H4b (OR 1.44): 425
 Attendance, H3b if the interaction is as strong as main effects: 425
 Attendance, H3b if the interaction is half as strong: 1600
 Minimum analysable N needed = 425 -> minimum recruitment 450
-Planned recruitment = 500 -> about 475 analysable surveys (5% non-response)
-Field effort: 4 enumerators x ~8 surveys/day -> ~16 field days
-Power at N = 475, interaction as strong as main effects: H1b 0.86 | H2b 0.86 | H4b 0.83 | H3b 0.87
-Power for H3b at N = 475 if the interaction is half as strong: 0.32
+Planned recruitment = 450 -> about 427 analysable surveys (5% non-response)
+Field effort: 4 enumerators x ~8 surveys/day -> ~15 field days
+Power at N = 425, interaction as strong as main effects: H1b 0.82 | H2b 0.81 | H4b 0.81 | H3b 0.83
+Power for H3b at N = 425 if the interaction is half as strong: 0.31

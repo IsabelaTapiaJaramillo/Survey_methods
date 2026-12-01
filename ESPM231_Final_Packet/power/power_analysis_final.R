@@ -7,7 +7,7 @@
 #   1. More covariates. The model now also controls for group norms,
 #      trust in the research team, block order (randomized) and enumerator
 #      (fixed effect). 24 terms in total = 5 focal + 19 covariates.
-#   3. Recruitment raised to 500 (buffer) with 4 enumerators.
+#   3. Four enumerators instead of three; recruitment stays at 450.
 #   2. Weaker interactions. In field data, interactions are usually much
 #      smaller than main effects, so the attendance simulation now gives the
 #      interaction terms HALF the main effect on the log-odds scale
@@ -99,7 +99,7 @@ N_h3b_half <- if (any(half$H3b_rv_x_trust >= power)) min(half$N[half$H3b_rv_x_tr
 
 # ---- 4. Decision ---------------------------------------------------------------
 N_needed  <- max(N_intention, N_main, N_h3b_full)
-N_recruit <- 500                              # chosen: buffer above the minimum
+N_recruit <- 450                              # minimum needed (see above)
 N_analysable <- floor(N_recruit * (1 - nonresponse))
 cat("\n=== Sample size decision ===\n")
 cat(sprintf("Intention model (k = %d): %d\n", k, N_intention))
@@ -110,8 +110,8 @@ cat(sprintf("Attendance, H3b if the interaction is half as strong: %s\n",
 cat(sprintf("Minimum analysable N needed = %d -> minimum recruitment %d\n", N_needed, ceiling(N_needed / (1 - nonresponse) / 5) * 5))
 cat(sprintf("Planned recruitment = %d -> about %d analysable surveys (5%% non-response)\n", N_recruit, N_analysable))
 cat(sprintf("Field effort: 4 enumerators x ~8 surveys/day -> ~%d field days\n", ceiling(N_recruit / 32)))
-fp <- full[full$N == 475, ]
-cat(sprintf("Power at N = 475, interaction as strong as main effects: H1b %.2f | H2b %.2f | H4b %.2f | H3b %.2f\n", fp$H1b_rv, fp$H2b_identity, fp$H4b_trust, fp$H3b_rv_x_trust))
-hb <- half$H3b_rv_x_trust[half$N == 475]
-cat(sprintf("Power for H3b at N = 475 if the interaction is half as strong: %.2f\n", hb))
+fp <- full[full$N == 425, ]
+cat(sprintf("Power at N = 425, interaction as strong as main effects: H1b %.2f | H2b %.2f | H4b %.2f | H3b %.2f\n", fp$H1b_rv, fp$H2b_identity, fp$H4b_trust, fp$H3b_rv_x_trust))
+hb <- half$H3b_rv_x_trust[half$N == 425]
+cat(sprintf("Power for H3b at N = 425 if the interaction is half as strong: %.2f\n", hb))
 sink()
