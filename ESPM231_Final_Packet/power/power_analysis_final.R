@@ -6,7 +6,8 @@
 # instructor feedback:
 #   1. More covariates. The model now also controls for group norms,
 #      trust in the research team, block order (randomized) and enumerator
-#      (fixed effect). 23 terms in total = 5 focal + 18 covariates.
+#      (fixed effect). 24 terms in total = 5 focal + 19 covariates.
+#   3. Recruitment raised to 500 (buffer) with 4 enumerators.
 #   2. Weaker interactions. In field data, interactions are usually much
 #      smaller than main effects, so the attendance simulation now gives the
 #      interaction terms HALF the main effect on the log-odds scale
@@ -14,10 +15,10 @@
 #
 #   Model 1 (intention, linear) and Model 2 (attendance, logistic):
 #     Y = identity + trust + RV + RV x trust + identity x trust + covariates
-#   Covariates (18 terms): area (1), origin (1), occupation (7 categories ->
+#   Covariates (19 terms): area (1), origin (1), occupation (7 categories ->
 #     6 dummies), age, gender, education, years in Galapagos (4), barrier
 #     count (1), group norms (1), trust in the research team (1),
-#     block order (1), enumerator (3 enumerators -> 2 dummies).
+#     block order (1), enumerator (4 enumerators -> 3 dummies).
 #
 # Run from the repository root:
 #   Rscript ESPM231_Final_Packet/power/power_analysis_final.R
@@ -37,7 +38,7 @@ cat("R version:", R.version.string, "| pwr", as.character(packageVersion("pwr"))
 
 # ---- 1. Assumptions ----------------------------------------------------------
 alpha <- 0.05; power <- 0.80
-k     <- 23                                   # 5 focal + 18 covariates
+k     <- 24                                   # 5 focal + 19 covariates
 d_to_or <- function(d) exp(d * pi / sqrt(3))  # Chinn (2000)
 or_main <- d_to_or(0.20)                      # SESOI, Cohen (1988): OR = 1.44
 or_int_full <- or_main                        # Assignment 2 assumption
@@ -67,7 +68,7 @@ sim_once <- function(N, or_int) {
   S <- matrix(r_predictors, 5, 5); diag(S) <- 1
   X <- MASS::mvrnorm(N, rep(0, 5), S)
   id <- X[, 1]; tr <- X[, 2]; rv <- X[, 3]; norms <- X[, 4]; team <- X[, 5]
-  occ  <- factor(sample(1:7, N, TRUE)); enum <- factor(sample(1:3, N, TRUE))
+  occ  <- factor(sample(1:7, N, TRUE)); enum <- factor(sample(1:4, N, TRUE))
   area <- rbinom(N, 1, .5); orig <- rbinom(N, 1, .5); order <- rbinom(N, 1, .5)
   age  <- rnorm(N); gen <- rbinom(N, 1, .5); edu <- rnorm(N); yrs <- rnorm(N)
   bar  <- rpois(N, 1.5)
@@ -89,7 +90,7 @@ run_grid <- function(Ns, or_int, label) {
 }
 cat(sprintf("=== Model 2: attendance (logistic; %d simulations per row) ===\n", n_sims))
 full <- run_grid(seq(400, 550, by = 25), or_int_full, "full (OR 1.44)")
-half <- run_grid(c(450, 800, 1200, 1600, 2000, 2400), or_int_half, "half (OR 1.20)")
+half <- run_grid(c(425, 475, 800, 1200, 1600, 2000, 2400), or_int_half, "half (OR 1.20)")
 res <- rbind(full, half); print(res, row.names = FALSE)
 
 N_main <- min(full$N[pmin(full$H1b_rv, full$H2b_identity, full$H4b_trust) >= power])
@@ -97,15 +98,20 @@ N_h3b_full <- min(full$N[full$H3b_rv_x_trust >= power])
 N_h3b_half <- if (any(half$H3b_rv_x_trust >= power)) min(half$N[half$H3b_rv_x_trust >= power]) else NA
 
 # ---- 4. Decision ---------------------------------------------------------------
-N_analysable <- max(N_intention, N_main, N_h3b_full)
-N_recruit <- ceiling(N_analysable / (1 - nonresponse) / 5) * 5
+N_needed  <- max(N_intention, N_main, N_h3b_full)
+N_recruit <- 500                              # chosen: buffer above the minimum
+N_analysable <- floor(N_recruit * (1 - nonresponse))
 cat("\n=== Sample size decision ===\n")
 cat(sprintf("Intention model (k = %d): %d\n", k, N_intention))
 cat(sprintf("Attendance, main effects H1b, H2b, H4b (OR 1.44): %d\n", N_main))
 cat(sprintf("Attendance, H3b if the interaction is as strong as main effects: %d\n", N_h3b_full))
 cat(sprintf("Attendance, H3b if the interaction is half as strong: %s\n",
             ifelse(is.na(N_h3b_half), "more than 2400", N_h3b_half)))
-cat(sprintf("Analysable N = %d -> recruit %d (5%% non-response)\n", N_analysable, N_recruit))
-hb <- half$H3b_rv_x_trust[half$N == 450]
-cat(sprintf("Power for H3b at N = 450 if the interaction is half as strong: %.2f\n", hb))
+cat(sprintf("Minimum analysable N needed = %d -> minimum recruitment %d\n", N_needed, ceiling(N_needed / (1 - nonresponse) / 5) * 5))
+cat(sprintf("Planned recruitment = %d -> about %d analysable surveys (5%% non-response)\n", N_recruit, N_analysable))
+cat(sprintf("Field effort: 4 enumerators x ~8 surveys/day -> ~%d field days\n", ceiling(N_recruit / 32)))
+fp <- full[full$N == 475, ]
+cat(sprintf("Power at N = 475, interaction as strong as main effects: H1b %.2f | H2b %.2f | H4b %.2f | H3b %.2f\n", fp$H1b_rv, fp$H2b_identity, fp$H4b_trust, fp$H3b_rv_x_trust))
+hb <- half$H3b_rv_x_trust[half$N == 475]
+cat(sprintf("Power for H3b at N = 475 if the interaction is half as strong: %.2f\n", hb))
 sink()

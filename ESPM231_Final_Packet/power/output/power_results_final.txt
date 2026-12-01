@@ -1,33 +1,37 @@
 R version: R version 4.5.2 (2025-10-31) | pwr 1.3.0 | MASS 7.3.65 
 
 === Assumptions ===
-alpha = 0.05 (two-sided) | power = 0.80 | k = 23 terms
+alpha = 0.05 (two-sided) | power = 0.80 | k = 24 terms
 Main effects: OR = 1.44 per SD | interactions: OR = 1.44 (full) or 1.20 (half)
 Attendance = 30% | r among focal predictors = 0.30 | non-response = 5%
 
 === Model 1: intention (pwr.f2.test, one tested term, f2 = .02) ===
-k = 23 -> N = 417 (Assignment 2, k = 18: N = 412)
+k = 24 -> N = 418 (Assignment 2, k = 18: N = 412)
 
 === Model 2: attendance (logistic; 1000 simulations per row) ===
     interaction    N H1b_rv H2b_identity H4b_trust H3b_rv_x_trust id_x_trust
- full (OR 1.44)  400   0.80         0.81      0.81           0.78       0.80
- full (OR 1.44)  425   0.79         0.81      0.82           0.83       0.84
- full (OR 1.44)  450   0.84         0.85      0.84           0.83       0.83
- full (OR 1.44)  475   0.86         0.85      0.84           0.88       0.87
- full (OR 1.44)  500   0.87         0.86      0.87           0.89       0.88
- full (OR 1.44)  525   0.87         0.89      0.87           0.89       0.88
- full (OR 1.44)  550   0.91         0.89      0.92           0.91       0.90
- half (OR 1.20)  450   0.87         0.85      0.84           0.32       0.30
- half (OR 1.20)  800   0.97         0.98      0.98           0.51       0.52
- half (OR 1.20) 1200   1.00         1.00      1.00           0.68       0.69
- half (OR 1.20) 1600   1.00         1.00      1.00           0.79       0.80
- half (OR 1.20) 2000   1.00         1.00      1.00           0.88       0.89
- half (OR 1.20) 2400   1.00         1.00      1.00           0.93       0.93
+ full (OR 1.44)  400   0.76         0.82      0.74           0.79       0.80
+ full (OR 1.44)  425   0.82         0.81      0.81           0.83       0.82
+ full (OR 1.44)  450   0.85         0.84      0.82           0.85       0.83
+ full (OR 1.44)  475   0.86         0.86      0.83           0.87       0.87
+ full (OR 1.44)  500   0.88         0.88      0.86           0.88       0.89
+ full (OR 1.44)  525   0.90         0.88      0.87           0.90       0.89
+ full (OR 1.44)  550   0.91         0.90      0.91           0.90       0.92
+ half (OR 1.20)  425   0.81         0.82      0.83           0.31       0.29
+ half (OR 1.20)  475   0.87         0.88      0.86           0.32       0.34
+ half (OR 1.20)  800   0.98         0.97      0.98           0.51       0.49
+ half (OR 1.20) 1200   1.00         1.00      1.00           0.68       0.66
+ half (OR 1.20) 1600   1.00         1.00      1.00           0.80       0.81
+ half (OR 1.20) 2000   1.00         1.00      1.00           0.88       0.90
+ half (OR 1.20) 2400   1.00         1.00      1.00           0.94       0.94
 
 === Sample size decision ===
-Intention model (k = 23): 417
-Attendance, main effects H1b, H2b, H4b (OR 1.44): 400
+Intention model (k = 24): 418
+Attendance, main effects H1b, H2b, H4b (OR 1.44): 425
 Attendance, H3b if the interaction is as strong as main effects: 425
-Attendance, H3b if the interaction is half as strong: 2000
-Analysable N = 425 -> recruit 450 (5% non-response)
-Power for H3b at N = 450 if the interaction is half as strong: 0.32
+Attendance, H3b if the interaction is half as strong: 1600
+Minimum analysable N needed = 425 -> minimum recruitment 450
+Planned recruitment = 500 -> about 475 analysable surveys (5% non-response)
+Field effort: 4 enumerators x ~8 surveys/day -> ~16 field days
+Power at N = 475, interaction as strong as main effects: H1b 0.86 | H2b 0.86 | H4b 0.83 | H3b 0.87
+Power for H3b at N = 475 if the interaction is half as strong: 0.32
